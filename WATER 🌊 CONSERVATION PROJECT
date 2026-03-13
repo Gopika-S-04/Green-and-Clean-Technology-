@@ -1,0 +1,71 @@
+import java.util.Random;
+
+class SensorNetwork {
+    private double soilMoisture;
+    private double weather;
+    private double cropHealth;
+
+    public SensorNetwork() {
+        collectData();
+    }
+
+    public void collectData() {
+        Random rand = new Random();
+        soilMoisture = rand.nextDouble() * 100;
+        weather = rand.nextDouble(); // 0: rainy, 1: sunny
+        cropHealth = rand.nextDouble(); // 0: unhealthy, 1: healthy
+    }
+
+    public double getSoilMoisture() {
+        return soilMoisture;
+    }
+
+    public double getWeather() {
+        return weather;
+    }
+
+    public double getCropHealth() {
+        return cropHealth;
+    }
+}
+
+class PredictiveModel {
+    public double predictWaterUsage(SensorNetwork sensorData) {
+        // Simple rule-based approach (replace with ML model in real-world)
+        if (sensorData.getWeather() < 0.3) { // rainy
+            return 0;
+        } else if (sensorData.getSoilMoisture() < 30) {
+            return 100;
+        } else {
+            return 50;
+        }
+    }
+}
+
+class IrrigationController {
+    public void controlIrrigation(double waterUsage) {
+        if (waterUsage > 0) {
+            System.out.println("Irrigation ON");
+            // Add code to open valve (e.g., using Raspberry Pi GPIO)
+        } else {
+            System.out.println("Irrigation OFF");
+            // Add code to close valve
+        }
+    }
+}
+
+public class SmartIrrigationSystem {
+    public static void main(String[] args) {
+        SensorNetwork sensorNetwork = new SensorNetwork();
+        PredictiveModel model = new PredictiveModel();
+        IrrigationController controller = new IrrigationController();
+
+        double waterUsage = model.predictWaterUsage(sensorNetwork);
+        controller.controlIrrigation(waterUsage);
+
+        System.out.println("Soil Moisture: " + sensorNetwork.getSoilMoisture());
+        System.out.println("Weather: " + sensorNetwork.getWeather());
+        System.out.println("Crop Health: " + sensorNetwork.getCropHealth());
+        System.out.println("Water Usage: " + waterUsage);
+    }
+}
